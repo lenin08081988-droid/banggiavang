@@ -42,7 +42,6 @@
       100% { background-position: 0% 0%; }
     }
 
-    /* KHUNG TỔNG CHIA THEO CHIỀU DỌC: HEADER TRÊN - NỘI DUNG DƯỚI */
     .tv-wrapper {
       position: relative;
       z-index: 1;
@@ -50,10 +49,9 @@
       flex-direction: column;
       width: 100%;
       height: 100vh;
-      padding: 1.5vh 1.5vw 2vh 1.5vw;
+      padding: 1.5vh 2vw 2vh 2vw;
     }
 
-    /* PHẦN ĐẦU: TIÊU ĐỀ + NGÀY GIỜ */
     .tv-header {
       text-align: center;
       flex: 0 0 auto;
@@ -63,7 +61,7 @@
     h1 {
       color: #FFD700;
       font-family: 'Playfair Display', serif;
-      font-size: 4.2vh;
+      font-size: 4.5vh;
       letter-spacing: 1px;
       text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
       line-height: 1.2;
@@ -71,45 +69,28 @@
     }
 
     #datetime {
-      font-size: 3.3vh;
+      font-size: 3.4vh;
       font-weight: 600;
       color: #d4af37;
       margin-top: 0.6vh;
       line-height: 1.1;
     }
 
-    /* KHUNG CHÍNH CHIA 2 CỘT CỐ ĐỊNH: TRÁI 58% - PHẢI 42% */
     .main-content {
       flex: 1 1 auto;
-      display: table;
-      table-layout: fixed;
       width: 100%;
       height: 100%;
-    }
-
-    .col-left {
-      display: table-cell;
-      width: 58%;
-      vertical-align: top;
-      padding-right: 1.2vw;
-      height: 100%;
-    }
-
-    .col-right {
-      display: table-cell;
-      width: 42%;
-      vertical-align: top;
-      height: 100%;
+      overflow: hidden;
     }
 
     .table-container {
       width: 100%;
       height: 100%;
       background-color: rgba(90, 15, 27, 0.88);
-      border-radius: 12px;
-      padding: 1.5vh 1.2vw;
+      border-radius: 14px;
+      padding: 1.5vh 1.5vw;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.4);
     }
 
     .gold-table {
@@ -123,10 +104,10 @@
       background-color: #7a1c2b;
       color: #d4af37;
       border: 1px solid #d4af37;
-      font-size: 2.6vh;
-      padding: 1.2vh 0.5vw;
+      font-size: 3vh;
+      padding: 1vh 1vw;
       text-align: center;
-      height: 7vh;
+      height: 7.5vh;
     }
 
     .gold-table thead th:nth-child(1) { width: 34%; }
@@ -135,208 +116,4 @@
 
     .gold-table tbody td {
       background-color: rgba(60, 10, 20, 0.88);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      text-align: center;
-      vertical-align: middle;
-      padding: 0.8vh 0.5vw;
-    }
-
-    /* CỘT LOẠI VÀNG */
-    .gold-table tbody td:nth-child(1) {
-      color: #f5e6ab;
-      font-size: 2.8vh;
-      font-weight: 600;
-    }
-
-    /* CỘT GIÁ MUA & GIÁ BÁN */
-    .gold-table tbody td:nth-child(2),
-    .gold-table tbody td:nth-child(3) {
-      font-size: 4.5vh;
-      font-weight: bold;
-      color: #fbc02d;
-      letter-spacing: 0.5px;
-    }
-
-    .chart-container {
-      width: 100%;
-      height: 100%;
-      background-color: rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-      padding: 1.2vh 1vw;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      text-align: center;
-    }
-
-    .chart-container img {
-      width: 100%;
-      height: 100%;
-      max-height: 78vh;
-      object-fit: contain;
-      border-radius: 8px;
-      border: 2px solid #FFD700;
-      box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
-    }
-  </style>
-</head>
-<body>
-  <div class="tv-wrapper">
-    <div class="tv-header">
-      <h1>GIÁ VÀNG HÔM NAY</h1>
-      <div id="datetime">Đang tải ngày giờ...</div>
-    </div>
-
-    <div class="main-content">
-      <div class="col-left">
-        <div class="table-container">
-          <table class="gold-table">
-            <thead>
-              <tr>
-                <th>Loại Vàng</th>
-                <th>Giá Mua (VNĐ/CHỈ)</th>
-                <th>Giá Bán (VNĐ/CHỈ)</th>
-              </tr>
-            </thead>
-            <tbody id="gold-prices">
-              <!-- Dữ liệu bảng giá sẽ được chèn vào đây -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="col-right">
-        <div class="chart-container">
-          <img id="kitcoChart" alt="Biểu đồ giá vàng thế giới">
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function padZero(num) {
-      return num < 10 ? "0" + num : "" + num;
-    }
-
-    function updateDateTime() {
-      var now = new Date();
-      var days = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
-      var weekday = days[now.getDay()];
-      var day = now.getDate();
-      var month = now.getMonth() + 1;
-      var year = now.getFullYear();
-
-      var hours = padZero(now.getHours());
-      var minutes = padZero(now.getMinutes());
-      var seconds = padZero(now.getSeconds());
-
-      var timeString = hours + ":" + minutes + ":" + seconds;
-      var dateString = day + " tháng " + month + ", " + year;
-
-      var dtEl = document.getElementById("datetime");
-      if (dtEl) {
-        dtEl.textContent = timeString + " - " + weekday + ", " + dateString;
-      }
-    }
-    updateDateTime();
-    setInterval(updateDateTime, 1000);
-
-    function updateKitcoChart() {
-      var img = document.getElementById("kitcoChart");
-      if (img) {
-        var timestamp = new Date().getTime();
-        img.src = "https://proxy.duckduckgo.com/iu/?u=https://www.kitco.com/chart-images/images/live/gold.gif&t=" + timestamp;
-      }
-    }
-    updateKitcoChart();
-    setInterval(updateKitcoChart, 300000);
-
-    function parseCSVLine(line) {
-      var values = [];
-      var current = "";
-      var insideQuotes = false;
-
-      for (var i = 0; i < line.length; i++) {
-        var ch = line.charAt(i);
-
-        if (ch === '"' && line.charAt(i + 1) === '"') {
-          current += '"';
-          i++;
-        } else if (ch === '"') {
-          insideQuotes = !insideQuotes;
-        } else if (ch === "," && !insideQuotes) {
-          values.push(current.replace(/^\s+|\s+$/g, ""));
-          current = "";
-        } else {
-          current += ch;
-        }
-      }
-      values.push(current.replace(/^\s+|\s+$/g, ""));
-      return values;
-    }
-
-    function renderGoldTable(data) {
-      var lines = data.split(/\r?\n/);
-      var tableBody = document.getElementById("gold-prices");
-      if (!tableBody) return;
-
-      tableBody.innerHTML = "";
-      for (var i = 1; i < lines.length; i++) {
-        var row = lines[i];
-        if (!row || row.replace(/\s+/g, "") === "") continue;
-
-        var columns = parseCSVLine(row);
-        if (columns.length >= 3) {
-          var tr = document.createElement("tr");
-          tr.innerHTML =
-            "<td>" + columns[0] + "</td>" +
-            "<td>" + columns[1] + "</td>" +
-            "<td>" + columns[2] + "</td>";
-          tableBody.appendChild(tr);
-        }
-      }
-    }
-
-    function updateGoldPrices() {
-      var baseUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS5qnLw1UqWCON0TyjFNfO4bJrSlemmubdVzp6CSr5h0hqIwuOajorlzL0IJX8-upjmH8jY_Wast2_3/pub?output=csv";
-      var url = baseUrl + "&t=" + new Date().getTime();
-
-      var xhr = new XMLHttpRequest();
-      xhr.open("GET", url, true);
-      xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-          if (xhr.status === 200) {
-            renderGoldTable(xhr.responseText);
-          } else {
-            var tableBody = document.getElementById("gold-prices");
-            if (tableBody && tableBody.innerHTML === "") {
-              tableBody.innerHTML = '<tr><td colspan="3">Đang kết nối lại dữ liệu bảng giá...</td></tr>';
-            }
-          }
-        }
-      };
-      xhr.send();
-    }
-
-    updateGoldPrices();
-    setInterval(updateGoldPrices, 300000);
-
-    // Bấm vào bất kỳ đâu trên màn hình TV để bật chế độ toàn màn hình (ẩn thanh địa chỉ)
-    function openFullscreen() {
-      var elem = document.documentElement;
-      if (elem.requestFullscreen) {
-        elem.requestFullscreen();
-      } else if (elem.webkitRequestFullscreen) {
-        elem.webkitRequestFullscreen();
-      } else if (elem.msRequestFullscreen) {
-        elem.msRequestFullscreen();
-      }
-    }
-
-    document.addEventListener("click", function () {
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        openFullscreen();
-      }
-    });
-  </script>
-</body>
-</html>
+      border: 1px solid rgba(212, 175
