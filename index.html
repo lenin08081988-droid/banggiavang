@@ -16,37 +16,33 @@
       position: relative;
       overflow-x: hidden;
     }
-.custom-table thead th {
-  background-color: #7a1c2b;
-  color: #d4af37;
-  border-color: #d4af37;
-}
-
-.custom-table tbody tr {
-  background-color: rgba(60, 10, 20, 0.75);
-}
-
-.custom-table tbody tr:hover td {
-  background-color: rgba(120, 30, 45, 0.85);
-}
-/* ÉP NỀN ĐỎ NHUNG CHO Ô (TD) – GHI ĐÈ BOOTSTRAP */
-.custom-table td {
-  background-color: rgba(60, 10, 20, 0.85) !important;
-  color: #d4af37 !important;
-}
+    .custom-table thead th {
+      background-color: #7a1c2b;
+      color: #d4af37;
+      border-color: #d4af37;
+    }
+    .custom-table tbody tr {
+      background-color: rgba(60, 10, 20, 0.75);
+    }
+    .custom-table tbody tr:hover td {
+      background-color: rgba(120, 30, 45, 0.85);
+    }
+    /* ÉP NỀN ĐỎ NHUNG CHO Ô (TD) – GHI ĐÈ BOOTSTRAP */
+    .custom-table td {
+      background-color: rgba(60, 10, 20, 0.85) !important;
+      color: #d4af37 !important;
+    }
     /* THU HẸP MẠNH KHOẢNG CÁCH THỜI GIAN & NỘI DUNG */
-#datetime {
-  margin-top: 2px !important;
-  margin-bottom: 2px !important;
-  line-height: 1.05;
-}
-
-.main-content {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-  gap: 12px !important; /* khoảng cách giữa bảng & biểu đồ */
-}
-
+    #datetime {
+      margin-top: 2px !important;
+      margin-bottom: 2px !important;
+      line-height: 1.05;
+    }
+    .main-content {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      gap: 12px !important;
+    }
     body::before {
       content: "";
       position: fixed;
@@ -116,9 +112,9 @@
       justify-content: center;
       min-height: 550px;
     }
-.table {
-  background-color: transparent !important;
-}
+    .table {
+      background-color: transparent !important;
+    }
     .chart-container {
       flex: 1.5 1 35%;
       text-align: center;
@@ -138,8 +134,8 @@
       color: #fff;
     }
     .table thead {
-background-color: #7a1c2b !important;
-  color: #d4af37 !important;
+      background-color: #7a1c2b !important;
+      color: #d4af37 !important;
     }
     .table th,
     .table td {
@@ -155,11 +151,12 @@ background-color: #7a1c2b !important;
       font-weight: bold;
       color: #fbc02d;
     }
-.table tbody tr {
-  background-color: rgba(60, 10, 20, 0.75) !important;
-}
+    .table tbody tr {
+      background-color: rgba(60, 10, 20, 0.75) !important;
+    }
     .table tbody tr:hover {
-      background-color: rgba(120, 30, 45, 0.85) !important;      transition: 0.3s;
+      background-color: rgba(120, 30, 45, 0.85) !important;
+      transition: 0.3s;
     }
     img {
       width: 100%;
@@ -200,7 +197,6 @@ background-color: #7a1c2b !important;
       filter: none !important;
       padding: 0px;
     }
-
     /* Dòng chữ cố định dưới cùng */
     .fixed-footer {
       position: fixed;
@@ -215,13 +211,13 @@ background-color: #7a1c2b !important;
       z-index: 9999;
       box-shadow: 0 -2px 8px rgba(0,0,0,0.3);
     }
-/* CHỮ VÀNG KIM CHO THÔNG TIN */
-.subtitle,
-.subtitle .tax-code,
-.subtitle .address,
-#datetime {
-  color: #d4af37 !important;
-}
+    /* CHỮ VÀNG KIM CHO THÔNG TIN */
+    .subtitle,
+    .subtitle .tax-code,
+    .subtitle .address,
+    #datetime {
+      color: #d4af37 !important;
+    }
   </style>
 </head>
 <body>
@@ -264,89 +260,118 @@ background-color: #7a1c2b !important;
   </div>
 
   <script>
+    function padZero(num) {
+      return num < 10 ? "0" + num : "" + num;
+    }
+
     function updateDateTime() {
-      const now = new Date();
-      const weekday = now.toLocaleDateString('vi-VN', { weekday: 'long' });
-      const dateString = now.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
-      const timeString = now.toLocaleTimeString('vi-VN');
-      document.getElementById("datetime").textContent = `${timeString} - ${weekday}, ${dateString}`;
+      var now = new Date();
+      var days = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+      var weekday = days[now.getDay()];
+      var day = now.getDate();
+      var month = now.getMonth() + 1;
+      var year = now.getFullYear();
+
+      var hours = padZero(now.getHours());
+      var minutes = padZero(now.getMinutes());
+      var seconds = padZero(now.getSeconds());
+
+      var timeString = hours + ":" + minutes + ":" + seconds;
+      var dateString = day + " tháng " + month + ", " + year;
+
+      var dtEl = document.getElementById("datetime");
+      if (dtEl) {
+        dtEl.textContent = timeString + " - " + weekday + ", " + dateString;
+      }
     }
     updateDateTime();
     setInterval(updateDateTime, 1000);
 
     function updateKitcoChart() {
-      const img = document.getElementById('kitcoChart');
-      const timestamp = new Date().getTime();
-      img.src = `https://proxy.duckduckgo.com/iu/?u=https://www.kitco.com/chart-images/images/live/gold.gif&t=${timestamp}`;
+      var img = document.getElementById("kitcoChart");
+      if (img) {
+        var timestamp = new Date().getTime();
+        img.src = "https://proxy.duckduckgo.com/iu/?u=https://www.kitco.com/chart-images/images/live/gold.gif&t=" + timestamp;
+      }
     }
     updateKitcoChart();
     setInterval(updateKitcoChart, 300000);
 
-    // Hàm parser CSV an toàn
+    // Hàm parser CSV an toàn (chuẩn ES5 cho TV cũ)
     function parseCSVLine(line) {
-      const values = [];
-      let current = '';
-      let insideQuotes = false;
+      var values = [];
+      var current = "";
+      var insideQuotes = false;
 
-      for (let i = 0; i < line.length; i++) {
-        const char = line[i];
+      for (var i = 0; i < line.length; i++) {
+        var ch = line.charAt(i);
 
-        if (char === '"' && line[i + 1] === '"') {
+        if (ch === '"' && line.charAt(i + 1) === '"') {
           current += '"';
           i++;
-        } else if (char === '"') {
+        } else if (ch === '"') {
           insideQuotes = !insideQuotes;
-        } else if (char === ',' && !insideQuotes) {
-          values.push(current.trim());
-          current = '';
+        } else if (ch === "," && !insideQuotes) {
+          values.push(current.replace(/^\s+|\s+$/g, ""));
+          current = "";
         } else {
-          current += char;
+          current += ch;
         }
       }
-      values.push(current.trim());
+      values.push(current.replace(/^\s+|\s+$/g, ""));
       return values;
     }
 
+    function renderGoldTable(data) {
+      var lines = data.split(/\r?\n/);
+      var tableBody = document.getElementById("gold-prices");
+      if (!tableBody) return;
+
+      tableBody.innerHTML = "";
+      for (var i = 1; i < lines.length; i++) {
+        var row = lines[i];
+        if (!row || row.replace(/\s+/g, "") === "") continue;
+
+        var columns = parseCSVLine(row);
+        if (columns.length >= 3) {
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" + columns[0] + "</td>" +
+            "<td>" + columns[1] + "</td>" +
+            "<td>" + columns[2] + "</td>";
+          tableBody.appendChild(tr);
+        }
+      }
+    }
+
     function updateGoldPrices() {
-      const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS5qnLw1UqWCON0TyjFNfO4bJrSlemmubdVzp6CSr5h0hqIwuOajorlzL0IJX8-upjmH8jY_Wast2_3/pub?output=csv";
-      fetch(url)
-        .then(response => response.text())
-        .then(data => {
-          const rows = data.split("\n").slice(1);
-          const tableBody = document.getElementById("gold-prices");
-          tableBody.innerHTML = "";
-          rows.forEach(row => {
-            const columns = parseCSVLine(row);
-            if (columns.length >= 3) {
-              const tr = document.createElement("tr");
-              tr.innerHTML = `
-                <td>${columns[0]}</td>
-                <td>${columns[1]}</td>
-                <td>${columns[2]}</td>
-              `;
-              tableBody.appendChild(tr);
+      var baseUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS5qnLw1UqWCON0TyjFNfO4bJrSlemmubdVzp6CSr5h0hqIwuOajorlzL0IJX8-upjmH8jY_Wast2_3/pub?output=csv";
+      var url = baseUrl + "&t=" + new Date().getTime();
+
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", url, true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            renderGoldTable(xhr.responseText);
+          } else {
+            var tableBody = document.getElementById("gold-prices");
+            if (tableBody && tableBody.innerHTML === "") {
+              tableBody.innerHTML = '<tr><td colspan="3">Đang kết nối lại dữ liệu bảng giá...</td></tr>';
             }
-          });
-        })
-        .catch(error => {
-          console.error("Có lỗi xảy ra khi tải dữ liệu bảng giá:", error);
-        });
+          }
+        }
+      };
+      xhr.send();
     }
 
     updateGoldPrices();
     setInterval(updateGoldPrices, 300000);
 
     // Reload trang sau 5 phút
-    setTimeout(function() {
+    setTimeout(function () {
       location.reload();
     }, 300000);
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
