@@ -15,10 +15,11 @@
     html, body {
       width: 100%;
       height: 100%;
-      overflow: hidden; /* Khóa cứng 1 màn hình TV, không cuộn, không mất đáy */
+      overflow: hidden;
       background: linear-gradient(135deg, #5b0f1b, #7a1c2b);
       color: #d4af37;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      cursor: pointer;
     }
 
     body::before {
@@ -52,35 +53,21 @@
       padding: 1.5vh 1.5vw 2vh 1.5vw;
     }
 
-    /* PHẦN ĐẦU: LOGO + TÊN TIỆM + NGÀY GIỜ */
+    /* PHẦN ĐẦU: TIÊU ĐỀ + NGÀY GIỜ */
     .tv-header {
-      position: relative;
       text-align: center;
       flex: 0 0 auto;
       margin-bottom: 1.5vh;
     }
 
-    .logo-top-left {
-      position: absolute;
-      top: 0;
-      left: 0.5vw;
-    }
-
-    .logo-top-left img {
-      height: 11vh;
-      width: auto;
-      border: none;
-      box-shadow: none;
-    }
-
     h1 {
       color: #FFD700;
       font-family: 'Playfair Display', serif;
-      font-size: 3.6vh;
-      letter-spacing: 0.5px;
+      font-size: 4.2vh;
+      letter-spacing: 1px;
       text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
-      padding: 0 8vw;
       line-height: 1.2;
+      text-transform: uppercase;
     }
 
     #datetime {
@@ -94,7 +81,7 @@
     /* KHUNG CHÍNH CHIA 2 CỘT CỐ ĐỊNH: TRÁI 58% - PHẢI 42% */
     .main-content {
       flex: 1 1 auto;
-      display: table; /* Dùng display: table cho tương thích 100% mọi đời Tizen TV */
+      display: table;
       table-layout: fixed;
       width: 100%;
       height: 100%;
@@ -195,7 +182,7 @@
 <body>
   <div class="tv-wrapper">
     <div class="tv-header">
-           <h1>BẢNG GIÁ VÀNG HÔM NAY</h1>
+      <h1>GIÁ VÀNG HÔM NAY</h1>
       <div id="datetime">Đang tải ngày giờ...</div>
     </div>
 
@@ -333,9 +320,23 @@
     updateGoldPrices();
     setInterval(updateGoldPrices, 300000);
 
-    setTimeout(function () {
-      location.reload();
-    }, 600000);
+    // Bấm vào bất kỳ đâu trên màn hình TV để bật chế độ toàn màn hình (ẩn thanh địa chỉ)
+    function openFullscreen() {
+      var elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+      }
+    }
+
+    document.addEventListener("click", function () {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        openFullscreen();
+      }
+    });
   </script>
 </body>
 </html>
